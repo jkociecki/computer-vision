@@ -1,14 +1,3 @@
-"""Rysowanie maski zębów kliknięciami.
-
-Uruchom:  python rysuj_maske.py roboflow-caries-117.jpg
-Sterowanie:
-  lewy klik  - dodaj punkt konturu
-  Enter/spacja - zamknij wielokąt (ząb dodany do maski)
-  z          - cofnij ostatni punkt
-  u          - usuń ostatni zamknięty wielokąt
-  s          - zapisz caries_mask.png i zakończ
-  Esc        - wyjdź bez zapisu
-"""
 import sys
 import cv2
 import numpy as np
@@ -18,7 +7,7 @@ img = cv2.imread(path)
 if img is None:
     sys.exit(f'Nie mogę wczytać {path}')
 h, w = img.shape[:2]
-scale = min(1.0, 1400 / w, 900 / h)  # dopasowanie do ekranu
+scale = min(1.0, 1400 / w, 900 / h)
 polys, cur = [], []
 
 
